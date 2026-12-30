@@ -35,14 +35,14 @@ class Product(models.Model):
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
     description = models.TextField(blank=True)
     in_stock = models.BooleanField(default=True)
-    is_featured = models.BooleanField(False)
+    is_featured = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
         return self.name
     
-    class Meat:
+    class Meta:
         ordering = ['-created_at']
         
 # ─── PRODUCT IMAGE MODEL ───
@@ -58,8 +58,8 @@ class ProductImage(models.Model):
 class PromoCode(models.Model):
     code = models.CharField(max_length=50, unique=True)
     discount_percent = models.PositiveBigIntegerField()
-    expiry_date = models.DateField
-    is_active = models.DateTimeField(auto_now_add=True)
+    expiry_date = models.DateField(null=True, blank=True)
+    is_active = models.BooleanField(default=True)
     
     def __str__(self):
         return self.code
@@ -72,7 +72,7 @@ class Customer(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
-        return self.user
+        return self.user.username
   
 # ─── ORDER MODEL ───
 class Order(models.Model):
